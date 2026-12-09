@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bouton</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0066ff, #00bfff, #0033aa);
+    color: white;
+}
+
+h1 {
+    text-align: center;
+    margin-top: 45px;
+    font-size: 42px;
+    text-shadow: 3px 3px 5px #003080;
+}
+
+.subtitle {
+    text-align: center;
+    opacity: 0.8;
+    font-size: 14px;
+}
+
+#bouton {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: #888;
+    color: white;
+    border: 3px solid white;
+    padding: 20px 40px;
+    border-radius: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #555;
+    z-index: 5;
+}
+
+#bouton:hover {
+    background: #666;
+}
+
+#polichinelle {
+    position: fixed;
+    bottom: 12px;
+    right: 12px;
+    width: 18px;
+    height: 18px;
+    background: rgba(255, 40, 40, 0.45);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 3px;
+    cursor: pointer;
+    opacity: 0.45;
+    box-shadow: none;
+    z-index: 10;
+}
+
+#polichinelle:hover {
+    opacity: 0.9;
+}
+
+#message {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 50, 0.65);
+    z-index: 20;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#message span {
+    font-size: clamp(45px, 12vw, 130px);
+    font-weight: 1000;
+    color: #ffeb3b;
+    text-shadow: 6px 6px 0 red, 10px 10px 0 #001c70;
+    animation: apparition 0.5s ease-out;
+}
+
+@keyframes apparition {
+    from {
+        transform: scale(0) rotate(-20deg);
+    }
+    to {
+        transform: scale(1) rotate(0);
+    }
+}
+
+.bubble {
+    position: absolute;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    animation: float 7s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-35px); }
+}
+
+.star {
+    position: absolute;
+    font-size: 25px;
+    opacity: 0.7;
+    animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.footer {
+    position: fixed;
+    bottom: 10px;
+    left: 15px;
+    font-size: 11px;
+    opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Le jeu t'amuses ?</h1>
+<p class="subtitle">oui, c'est exactement le jeu dont tu m'avais parlée une fois</p>
+
+<button id="bouton">NON</button>
+
+<div id="polichinelle" title="Clique-moi !"></div>
+
+<div id="message">
+    <span>POLICHINELLE</span>
+</div>
+
+<div class="footer">© 2026 — Site totalement inutile™</div>
+
+<script>
+const bouton = document.getElementById("bouton");
+const message = document.getElementById("message");
+
+bouton.addEventListener("mouseenter", () => {
+    const maxX = window.innerWidth - bouton.offsetWidth;
+    const maxY = window.innerHeight - bouton.offsetHeight;
+
+    bouton.style.left = Math.random() * maxX + "px";
+    bouton.style.top = Math.random() * maxY + "px";
+    bouton.style.transform = "none";
+});
+
+// Carré rouge
+document.getElementById("polichinelle").addEventListener("click", () => {
+    message.style.display = "flex";
+});
+
+// Fermer en cliquant n'importe où
+message.addEventListener("click", () => {
+    message.style.display = "none";
+});
+
+
+</script>
+
+</body>
+</html>
